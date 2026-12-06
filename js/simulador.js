@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const DURACION_SEGUNDOS = 10 * 60;
+  const DURACION_SEGUNDOS = 1 * 60;
   const CLAVE_GUARDADO = 'simulador-exacer-progreso-v1';
   const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const $ = (id) => document.getElementById(id);
