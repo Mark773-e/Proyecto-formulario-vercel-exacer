@@ -165,7 +165,7 @@ const preguntas = [
       "$500",
       "$1,000",
       "$1,500",
-      "$2,000 HUMANIDADES"
+      "$2,000"
     ],
     "correcta": 1
   },
@@ -275,7 +275,7 @@ const preguntas = [
       "El poder político",
       "El consenso racional",
       "La religión",
-      "La tradición CIENCIAS EXPERIMENTALES"
+      "La tradición"
     ],
     "correcta": 1
   },
@@ -440,7 +440,7 @@ const preguntas = [
       "Radiación",
       "Convección",
       "Conducción",
-      "Evaporación COMUNICACIÓN Lea el siguiente texto para responder las preguntas 41 y 42. \"La lectura frecuente favorece el desarrollo del pensamiento crítico y mejora la capacidad de análisis de las personas.\""
+      "EvaporaciónLa lectura frecuente favorece el desarrollo del pensamiento crítico y mejora la capacidad de análisis de las personas.\""
     ],
     "correcta": 2
   },
@@ -550,7 +550,7 @@ const preguntas = [
       "La bibliografía",
       "La conclusión secundaria",
       "La postura principal del autor",
-      "La introducción CIENCIAS SOCIALES"
+      "La introducción"
     ],
     "correcta": 2
   },
@@ -660,7 +660,7 @@ const preguntas = [
       "El aislamiento económico",
       "La integración internacional",
       "La desaparición de los mercados",
-      "La reducción tecnológica CONTABILIDAD"
+      "La reducción tecnológica"
     ],
     "correcta": 1
   },
@@ -825,7 +825,7 @@ const preguntas = [
       "Un informe financiero anual",
       "Un documento donde se registra una operación contable",
       "Un inventario físico",
-      "Un contrato mercantil CONTABILIDAD AVANZADA"
+      "Un contrato mercantil"
     ],
     "correcta": 1
   },
@@ -880,7 +880,7 @@ const preguntas = [
       "El patrimonio",
       "Los inventarios",
       "Los ingresos o utilidades",
-      "Los activos fijos INFORMÁTICA"
+      "Los activos fijos"
     ],
     "correcta": 2
   },
@@ -1100,7 +1100,7 @@ const preguntas = [
       ".docx",
       ". pptx",
       ".xlsx",
-      ". txt EXAMEN COMPLETO FINALIZADO"
+      ".txt"
     ],
     "correcta": 2
   }

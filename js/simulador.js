@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const DURACION_SEGUNDOS = 90* 60;
-  const CLAVE_GUARDADO = 'simulador-exacer-progreso-v1';
+  const DURACION_SEGUNDOS = 90 * 60;
+  const CLAVE_GUARDADO = 'simulador-exacer-progreso-v2';
   const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const $ = (id) => document.getElementById(id);
 
@@ -26,7 +26,7 @@
       $('btnIniciar').title = 'Primero agrega el banco de preguntas.';
       return false;
     }
-    const errores = preguntas.filter((p) => !p || typeof p.pregunta !== 'string' || !p.pregunta.trim() || !Array.isArray(p.opciones) || p.opciones.length < 2 || !Number.isInteger(p.correcta) || p.correcta < 0 || p.correcta >= p.opciones.length || p.opciones.some((o) => typeof o !== 'string' || !o.trim()));
+    const errores = preguntas.filter((p) => !p || typeof p.area !== 'string' || !p.area.trim() || typeof p.pregunta !== 'string' || !p.pregunta.trim() || !Array.isArray(p.opciones) || p.opciones.length < 2 || !Number.isInteger(p.correcta) || p.correcta < 0 || p.correcta >= p.opciones.length || p.opciones.some((o) => typeof o !== 'string' || !o.trim()));
     if (errores.length) {
       $('estadoBanco').textContent = `Hay ${errores.length} reactivo(s) con estructura incorrecta en js/preguntas.js. Revisa pregunta, opciones y correcta.`;
       $('btnIniciar').disabled = true;
@@ -38,10 +38,15 @@
   }
 
   function crearExamen(nombre) {
-    const preguntasMezcladas = mezclar(preguntas).map((p) => {
-      const opciones = mezclar(p.opciones.map((texto, indice) => ({ texto, esCorrecta: indice === p.correcta })));
-      return { pregunta: p.pregunta, opciones, respuesta: null };
-    });
+    // Conserva el orden de las áreas del banco y mezcla únicamente los reactivos
+    // dentro de cada área. Las opciones también se mezclan sin perder la clave.
+    const areas = [...new Set(preguntas.map((p) => p.area))];
+    const preguntasMezcladas = areas.flatMap((area) =>
+      mezclar(preguntas.filter((p) => p.area === area)).map((p) => {
+        const opciones = mezclar(p.opciones.map((texto, indice) => ({ texto, esCorrecta: indice === p.correcta })));
+        return { area: p.area, pregunta: p.pregunta, opciones, respuesta: null };
+      })
+    );
     return { nombre, preguntas: preguntasMezcladas, indice: 0, segundosRestantes: DURACION_SEGUNDOS, iniciadoEn: Date.now() };
   }
 
@@ -115,9 +120,12 @@
     $('barraProgreso').style.width = `${porcentaje}%`;
 
     const articulo = document.createElement('div');
+    const area = document.createElement('p');
+    area.className = 'seccion-pregunta';
+    area.textContent = actual.area;
     const numero = document.createElement('p');
     numero.className = 'numero-pregunta';
-    numero.textContent = `REACTIVO ${indice + 1}`;
+    numero.textContent = `REACTIVO ${indice + 1} · ${actual.area.toUpperCase()}`;
     const enunciado = document.createElement('h2');
     enunciado.className = 'enunciado';
     enunciado.textContent = actual.pregunta;
@@ -141,7 +149,7 @@
       opciones.appendChild(boton);
     });
 
-    articulo.append(numero, enunciado, opciones);
+    articulo.append(area, numero, enunciado, opciones);
     $('contenidoPregunta').replaceChildren(articulo);
     $('btnAnterior').disabled = indice === 0;
     $('btnSiguiente').disabled = indice === total - 1;
